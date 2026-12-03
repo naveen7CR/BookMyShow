@@ -136,6 +136,7 @@
         <div class="modal-content" style="max-width: 600px;">
 
             <!-- STEP 1: Seat Selection -->
+            <!-- STEP 1: Seat Selection -->
             <div id="stepSeatSelection">
                 <h2 id="modalTitle">Select Seats</h2>
                 <p id="modalSubtitle" style="color: #aaa; margin-bottom: 20px;">Price: ₹<span id="seatPriceTxt"></span>
@@ -161,7 +162,9 @@
 
                 <div class="modal-actions" style="margin-top: 20px;">
                     <button class="btn btn-secondary" onclick="closeBookingModal()">Cancel</button>
-                    <button class="btn btn-primary" onclick="goToPayment()">Proceed to Pay</button>
+                    <!-- Naya Button -->
+                    <button class="btn btn-primary" id="doneBtn" onclick="goToPayment()" disabled
+                        style="opacity: 0.5; cursor: not-allowed;">Done (Proceed to Pay)</button>
                 </div>
             </div>
 
@@ -425,8 +428,20 @@
         function updateBookingSummary() {
             document.getElementById('selectedSeatsText').innerText = currentSelectedSeats.length;
             document.getElementById('totalAmountText').innerText = `₹${currentSelectedSeats.length * selectedShowPrice}`;
-        }
 
+            // Done button enable/disable logic
+            const doneBtn = document.getElementById('doneBtn');
+            if (currentSelectedSeats.length > 0) {
+                doneBtn.disabled = false;
+                doneBtn.style.opacity = '1';
+                doneBtn.style.cursor = 'pointer';
+            } else {
+                doneBtn.disabled = true;
+                doneBtn.style.opacity = '0.5';
+                doneBtn.style.cursor = 'not-allowed';
+            }
+        }
+        
         function goToPayment() {
             if (currentSelectedSeats.length === 0) return alert('Please select at least 1 seat.');
 
