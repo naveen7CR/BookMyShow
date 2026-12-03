@@ -129,6 +129,10 @@
 
     <!-- ================= 2-STEP BOOKING MODAL ================= -->
     <div id="bookingModal" class="modal-overlay hidden">
+
+        <!-- Close (X) Button -->
+        <button class="modal-close-btn" onclick="closeBookingModal()">✕</button>
+
         <div class="modal-content" style="max-width: 600px;">
 
             <!-- STEP 1: Seat Selection -->
@@ -207,14 +211,11 @@
         let currentShowId = null;
         let selectedShowPrice = 0;
 
-        // New variables for Seat Selection
         let currentSelectedSeats = [];
 
-        // Elements
         const authScreen = document.getElementById('authScreen');
         const appScreen = document.getElementById('appScreen');
 
-        // URL Params (GitHub OAuth)
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get('token')) {
             token = urlParams.get('token');
@@ -365,12 +366,11 @@
             currentShowId = showId;
             selectedShowPrice = price;
             selectedShowTotalSeats = totalSeats;
-            currentSelectedSeats = []; // reset selected seats
+            currentSelectedSeats = [];
 
             document.getElementById('modalTitle').innerText = title;
             document.getElementById('seatPriceTxt').innerText = price;
 
-            // Show Step 1, Hide Step 2
             document.getElementById('stepSeatSelection').classList.remove('hidden');
             document.getElementById('stepPayment').classList.add('hidden');
 
@@ -378,6 +378,7 @@
             updateBookingSummary();
 
             document.getElementById('bookingModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Lock Background Scroll
         }
 
         function generateSeatLayout(totalSeats, availableSeats) {
@@ -391,7 +392,6 @@
                 seats.push({ id: i + 1, booked: isBooked });
             }
 
-            // Shuffle for realism
             seats.sort(() => Math.random() - 0.5);
 
             seats.forEach(seat => {
@@ -444,6 +444,7 @@
 
         function closeBookingModal() {
             document.getElementById('bookingModal').classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Unlock Background Scroll
         }
 
         async function confirmBooking() {
@@ -454,7 +455,6 @@
             btn.innerText = 'Processing...';
             btn.disabled = true;
 
-            // Fake Payment Gateway Delay
             setTimeout(async () => {
                 const res = await fetch('/api/bookings', {
                     method: 'POST',
@@ -471,7 +471,7 @@
 
                 if (res.ok) {
                     closeBookingModal();
-                    alert(`✅ Payment Successful!\n\n🎟️ Ticket Booked!\nSeats: ${currentSelectedSeats.join(', ')}\nTotal Paid: ₹${seatsToBook * selectedShowPrice}\n\nCheck your email for confirmation.`);
+                    alert(`✅ Payment Successful!\n\n🎟️ Ticket Booked!\nSeats: ${currentSelectedSeats.join(', ')}\nTotal Paid: ₹${seatsToBook * selectedShowPrice}\n\nClick OK to Done.`);
                     loadShows();
                 } else {
                     alert(data.message || 'Booking failed');
@@ -579,7 +579,6 @@
 
         socket.on('seatUpdate', () => loadShows());
 
-        // Start App
         checkAuth();
     </script>
 </body>
