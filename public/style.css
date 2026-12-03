@@ -207,6 +207,7 @@ body {
     font-size: 3rem;
     margin-bottom: 10px;
     background: -webkit-linear-gradient(45deg, #fff, #e50914);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -472,4 +473,132 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
     background: #e50914;
+}
+
+/* Seat Selection Layout */
+.screen-curve {
+    background: linear-gradient(to bottom, rgba(229, 9, 20, 0.3), transparent);
+    color: #e50914;
+    text-align: center;
+    padding: 10px;
+    border-radius: 50% 50% 0 0;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    border-top: 3px solid #e50914;
+}
+
+.seat-layout {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 10px;
+    justify-content: center;
+    max-width: 400px;
+    margin: 0 auto 20px;
+}
+
+.seat {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px 8px 4px 4px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.7rem;
+    transition: 0.2s;
+    border: 1px solid #444;
+}
+
+.seat.available {
+    background: #1a1a20;
+    color: #888;
+}
+
+.seat.available:hover {
+    border-color: #00ff88;
+}
+
+.seat.selected {
+    background: #00ff88;
+    color: #000;
+    border-color: #00ff88;
+    font-weight: bold;
+}
+
+.seat.booked {
+    background: #333;
+    color: #555;
+    cursor: not-allowed;
+    border-color: #222;
+}
+
+.seat-legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.seat-legend .seat {
+    width: 15px;
+    height: 15px;
+    cursor: default;
+    border-radius: 3px;
+}
+
+.booking-summary {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+#selectedSeatsText,
+#totalAmountText {
+    color: #00ff88;
+}
+
+/* Payment UI */
+.payment-summary-box {
+    background: #0f0f13;
+    border: 1px dashed #333;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.payment-option {
+    background: #1a1a20;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid #333;
+}
+
+.fake-card-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fake-card-form input {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background: #0f0f13;
+    color: white;
+    outline: none;
 }
